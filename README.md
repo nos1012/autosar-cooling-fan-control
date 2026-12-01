@@ -128,11 +128,11 @@ Fault injection (`scripts/run_fault_tests.m`, details in `tests/`):
 | S1 CAN loss at 120 s | 95.0 | 0.2 | 1 | 0.2 | PASS |
 | S2 ADC = 0 (open/short to GND) at 60 s | 94.0 | 0.1 | 2 | 0.1 | PASS |
 | S3 ADC = 1023 (short to 5 V) at 60 s | 94.0 | 0.1 | 2 | 0.1 | PASS |
-| S4 sensor stuck at a valid value at 60 s | pending rerun | <= 10.5 s | 2 | <= 10.5 s | expected PASS |
+| S4 sensor stuck at a valid value at 60 s | 95.1 | 10.0 | 2 | 10.0 | PASS |
 
 ![Fault injection overview](tests/fault_test_overview.png)
 
-The committed S0–S3 figures were recorded before the flat-line diagnostic was added. Regenerate the model and run `Tbl = run_fault_tests;` to produce the authoritative S4 evidence. Sensor noise (about ±0.3 °C) and thermal/fan time constants are assumptions, not measurements.
+All five scenarios were rerun in MATLAB Online after the flat-line diagnostic was added. Sensor noise (about ±0.3 °C) and thermal/fan time constants are assumptions, not measurements.
 
 ## Known limitations
 
