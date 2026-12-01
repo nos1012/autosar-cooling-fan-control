@@ -85,7 +85,7 @@ for k = 1:nS
             % Ket cam bien dung nguong 100 mau x 100 ms; cac loi khac phai <= 0.5 s.
             if mode == 3, maxDetectDelay = 10.5; else, maxDetectDelay = 0.5; end
             ok = detected && R.fault_code == expCode && R.detect_delay_s <= maxDetectDelay ...
-                 && ~isnan(R.pwm100_delay_s) && R.pwm100_delay_s <= 0.5 && R.time_over_105_s == 0;
+                 && ~isnan(R.pwm100_delay_s) && R.pwm100_delay_s <= maxDetectDelay && R.time_over_105_s == 0;
             if ok, R.result = "PASS"; else, R.result = "FAIL"; end
         else
             if detected, R.result = "DETECTED (ngoai du kien)";

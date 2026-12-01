@@ -438,7 +438,7 @@ end
 ref = '';
 try, ref = get_param(p, 'ReferenceBlock'); catch, end
 if contains(ref, 'Analog')
-    cands = {['A' pin], pin};
+    cands = {pin, ['A' pin]};
 else
     cands = {pin, ['D' pin]};
 end
