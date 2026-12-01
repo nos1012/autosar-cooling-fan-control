@@ -8,7 +8,7 @@ The system is a teaching prototype that combines a closed-loop Simulink simulati
 
 | Component | Responsibility |
 | --- | --- |
-| ThermalManagementSWC | Acquire/simulate temperature and prepare an engine-status/fan-request message. |
+| ThermalManagementSWC | Acquire/simulate temperature, validate range, detect a 10 s frozen ADC code, and prepare an engine-status/fan-request message. |
 | FanControlSWC | Validate received request, run fan-control logic, and produce PWM/fan-state commands. |
 | FanDiagnosticsSWC | Report sensor plausibility, communication validity, and fan-related faults. |
 | CAN communication model | Define IDs, signals, packing/decoding, validity, and timeout behavior. |
@@ -21,7 +21,7 @@ The AUTOSAR Classic architecture is modeled through SWCs, ports, sender-receiver
 
 ## Required user-defined functions
 
-1. `TemperatureProcessing`: range/plausibility validation, filtering, and diagnostic status.
+1. `TemperatureProcessing`: range/plausibility validation, 10 s flat-line detection, filtering, and diagnostic status.
 2. `FanControlLogic`: hysteresis, PWM calculation, fail-safe behavior, and diagnostic status.
 
 Instructor acceptance of the selected function-block types must be confirmed before the final design is frozen.

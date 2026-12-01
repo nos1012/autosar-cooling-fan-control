@@ -7,7 +7,7 @@ function Tbl = run_fault_tests()
 %     S1  Mat CAN         : mat frame tu t = 120 s              (ky vong fault = 1)
 %     S2  ADC = 0         : cam bien ho/chap GND tu t = 60 s    (ky vong fault = 2)
 %     S3  ADC = 1023      : cam bien chap 5V tu t = 60 s        (ky vong fault = 2)
-%     S4  Ket gia tri     : cam bien ket gia tri hop le tu 60 s (HIEN CHUA PHAT HIEN - gioi han da biet)
+%     S4  Ket gia tri     : cam bien ket gia tri hop le tu 60 s (ky vong fault = 2 sau <= 10.5 s)
 %
 %   Tu dat lai cac bien FI_* truoc/sau khi chay. Ket qua ghi vao thu muc tests/:
 %     fault_test_results.csv, fault_test_results.md, fault_test_overview.png
@@ -34,7 +34,7 @@ S = { 'S0_co_ban',               0,    150,   NOLOSS, NaN,   0,          false ;
       'S1_mat_CAN',              0,    150,   120,    120,   1,          true  ; ...
       'S2_ADC_0_ho_chap_GND',    1,    60,    NOLOSS, 60,    2,          true  ; ...
       'S3_ADC_1023_chap_5V',     2,    60,    NOLOSS, 60,    2,          true  ; ...
-      'S4_cam_bien_ket',         3,    60,    NOLOSS, 60,    2,          false };
+      'S4_cam_bien_ket',         3,    60,    NOLOSS, 60,    2,          true  };
 nS = size(S, 1);
 
 rows = cell(nS, 1);
@@ -82,7 +82,9 @@ for k = 1:nS
 
         detected = ~isempty(iDet);
         if expDetect
-            ok = detected && R.fault_code == expCode && R.detect_delay_s <= 0.5 ...
+            % Ket cam bien dung nguong 100 mau x 100 ms; cac loi khac phai <= 0.5 s.
+            if mode == 3, maxDetectDelay = 10.5; else, maxDetectDelay = 0.5; end
+            ok = detected && R.fault_code == expCode && R.detect_delay_s <= maxDetectDelay ...
                  && ~isnan(R.pwm100_delay_s) && R.pwm100_delay_s <= 0.5 && R.time_over_105_s == 0;
             if ok, R.result = "PASS"; else, R.result = "FAIL"; end
         else
