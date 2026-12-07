@@ -69,6 +69,8 @@ Models are generated from scripts; regenerating a model overwrites manual edits 
 
 ## Quick start
 
+For the new DHT11 room-temperature demonstration, see [DHT11 demo](arduino/DHT11_DEMO.md). It is a separate simulation and does not yet interface a real DHT11; the original LM35 automotive simulation and its results remain unchanged.
+
 ```matlab
 setup_project                          % once per MATLAB session
 build_model_swc                        % generate models/CoolingFanControl_SWC.slx
