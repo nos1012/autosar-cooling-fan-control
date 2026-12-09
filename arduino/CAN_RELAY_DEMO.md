@@ -38,6 +38,12 @@ Chương trình Arduino thử nghiệm đã từng truyền được các gói l
 
 ## Giới hạn triển khai Simulink
 
+### Chạy điều khiển quạt trực tiếp trong Simulink qua USB
+
+Nạp sketch `uno2_simulink_bridge` lên Uno 2 (COM3) và giữ `uno1_dht_can` trên Uno 1. Kết nối CAN vẫn dùng 125 kbit/s và ID `0x100`. Đóng Serial Monitor COM3 và bật Hardware Connectivity trong MATLAB Connector nếu dùng MATLAB Online. Chạy `setup_project; build_can_relay_live`, rồi bấm **Run** ở tab **Simulation**.
+
+`CAN_Relay_Live` đọc nhiệt độ qua Uno 2, tính lệnh ở `FanControl` và gửi lệnh về relay D7. `RelayReported` là trạng thái đầu ra phần mềm được Uno 2 báo lại. Quan sát quạt để xác nhận hoạt động cơ khí. Khi mất CAN, lỗi cảm biến hoặc mất lệnh USB, Uno 2 yêu cầu bật quạt. Chế độ này chạy thuật toán trên máy chủ MATLAB và không cần sinh firmware từ Simulink.
+
 Mô hình này không tạo code cho hai Uno và chưa có block MCP2515 vật lý. Model DHT11 riêng và generator phần cứng trong dự án cũng chưa chứng minh build/deploy thành công. MATLAB Online trước đây báo thiếu `rmi.SimulinkCoderBuildHooks`; cần khắc phục hoặc dùng môi trường MATLAB/Simulink có các thành phần build và hỗ trợ Arduino đầy đủ trước khi triển khai mô hình. Không tuyên bố đã nạp từ Simulink cho tới khi có log build và kiểm thử thực tế.
 
 Mô phỏng LM35/PWM và bảng fault injection trong README cũ thuộc một mô hình khác, không phải bằng chứng thử nghiệm DHT11/CAN/relay.
