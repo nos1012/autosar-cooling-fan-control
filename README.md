@@ -1,5 +1,7 @@
 # AUTOSAR Classic Cooling Fan Control
 
+> **Current hardware demo:** two Uno boards, DHT11, MCP2515 CAN and an on/off relay. See [DHT11/CAN/relay demo](arduino/CAN_RELAY_DEMO.md) for the Simulink simulation, wiring and Arduino sketches. This is separate from the original LM35/PWM simulation described below; Simulink-to-hardware deployment remains unverified.
+
 > **Academic prototype** — Design and simulation of an automotive engine cooling fan control system based on AUTOSAR Classic architecture, CAN communication, Simulink, and Arduino.
 
 ## Project goal
