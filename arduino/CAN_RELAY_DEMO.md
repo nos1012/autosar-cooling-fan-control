@@ -38,6 +38,14 @@ Chương trình Arduino thử nghiệm đã từng truyền được các gói l
 
 ## Giới hạn triển khai Simulink
 
+### Mô hình chạy thật với block Arduino
+
+`setup_project; build_cooling_fan_arduino_io` tạo `CoolingFanSystem_ArduinoIO.slx` để thử với Uno 2 ở chế độ **Connected IO**. Uno 1 tiếp tục gửi dữ liệu DHT11 trên CAN. Block Arduino **SPI WriteRead** giao tiếp với MCP2515 trên Uno 2, qua SPI với CS mặc định D10. Block Arduino **Digital Output** điều khiển relay kích thấp ở D7. Hai MATLAB Function là `ReceiveCAN` và `FanControl`. Scope và các log chỉ nhận tín hiệu từ đường chạy thật.
+
+Connected IO dùng firmware I/O Server của Simulink. Nạp server lên COM3 sẽ thay sketch cầu nối hiện tại. Giữ COM8 chạy sketch DHT11 và chọn COM3 cho Connected IO. Khi chuyển firmware và kiểm tra lần đầu, ngắt nguồn tải quạt. Sau khi xác nhận điều khiển D7, dùng quạt để kiểm tra bật/tắt. Khôi phục firmware bằng cách nạp lại sketch `uno2_simulink_bridge` nếu cần quay về `CoolingFanSystem`.
+
+Để đánh giá lần chạy thật, kiểm tra số khung `ReceivedFrames` tăng theo dữ liệu Uno 1 thật, đo khoảng cách thời gian giữa các khung và đối chiếu lệnh quạt ở ít nhất hai mức nhiệt. Quan sát relay và quạt để xác nhận phần cứng. Khi phiên Connected IO còn hoạt động, bộ điều khiển yêu cầu bật quạt sau khoảng 7 giây mô phỏng thiếu khung hoặc khi có lỗi cảm biến. Trạng thái relay khi cáp USB đứt hoặc mô hình dừng phụ thuộc I/O Server và mạch ngoài, cần kiểm tra riêng.
+
 ### Chạy điều khiển quạt trực tiếp trong Simulink qua USB
 
 Nạp sketch `uno2_simulink_bridge` lên Uno 2 (COM3) và giữ `uno1_dht_can` trên Uno 1. Kết nối CAN vẫn dùng 125 kbit/s và ID `0x100`. Đóng Serial Monitor COM3 và bật Hardware Connectivity trong MATLAB Connector nếu dùng MATLAB Online. Chạy `setup_project; build_can_relay_live`, rồi bấm **Run** ở tab **Simulation**.
