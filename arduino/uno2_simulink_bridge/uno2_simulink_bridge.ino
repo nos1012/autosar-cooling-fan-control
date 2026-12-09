@@ -6,26 +6,30 @@ const byte relayPin = 7;
 const unsigned long canTimeout = 7000;
 const unsigned long commandTimeout = 1500;
 bool haveFrame = false;
+bool canReady = false;
 bool validSensor = false;
 bool commandOn = true;
 byte temperature = 0;
 unsigned long lastFrame = 0;
 unsigned long lastCommand = 0;
 unsigned long lastReport = 0;
+unsigned long lastInitAttempt = 0;
 
 void setup() {
   digitalWrite(relayPin, LOW);
   pinMode(relayPin, OUTPUT);
   Serial.begin(115200);
-  while (can.begin(MCP_ANY, CAN_125KBPS, MCP_8MHZ) != CAN_OK ||
-         can.setMode(MCP_NORMAL) != CAN_OK) {
-    delay(500);
-  }
+  lastInitAttempt = millis() - 500;
 }
 
 void loop() {
   const unsigned long now = millis();
-  if (can.checkReceive() == CAN_MSGAVAIL) {
+  if (!canReady && now - lastInitAttempt >= 500) {
+    lastInitAttempt = now;
+    canReady = can.begin(MCP_ANY, CAN_125KBPS, MCP_8MHZ) == CAN_OK &&
+               can.setMode(MCP_NORMAL) == CAN_OK;
+  }
+  if (canReady && can.checkReceive() == CAN_MSGAVAIL) {
     unsigned long id = 0;
     byte size = 0;
     byte data[16] = {};

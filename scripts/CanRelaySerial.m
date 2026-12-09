@@ -2,6 +2,7 @@ classdef CanRelaySerial < matlab.System
     % USB transport between the Simulink controller and the CAN/relay bridge.
     properties (Nontunable)
         Port = 'COM3'
+        Enabled = true
     end
     properties (Access = private)
         Connection
@@ -14,7 +15,9 @@ classdef CanRelaySerial < matlab.System
     end
     methods (Access = protected)
         function setupImpl(obj)
-            obj.Connection = serialport(obj.Port,115200,'Timeout',0.5);
+            if obj.Enabled
+                obj.Connection = serialport(obj.Port,115200,'Timeout',0.5);
+            end
             obj.LastClock = tic;
             obj.LastReport = tic;
             obj.Pending = '';
@@ -23,6 +26,12 @@ classdef CanRelaySerial < matlab.System
             obj.RelayOn = NaN;
         end
         function [temperature,fault,relayOn] = stepImpl(obj,fan)
+            if ~obj.Enabled
+                temperature = 0;
+                fault = 1;
+                relayOn = NaN;
+                return
+            end
             pause(max(0,0.2-toc(obj.LastClock)));
             obj.LastClock = tic;
             available = obj.Connection.NumBytesAvailable;

@@ -1,5 +1,7 @@
 # AUTOSAR Classic Cooling Fan Control
 
+> **Mô hình tích hợp:** Chạy `setup_project; build_cooling_fan_system` để tạo và mở `CoolingFanSystem.slx`. Mô hình dùng chung hai khối MATLAB Function `ValidateTemperature` và `FanControl` cho cả mô phỏng lẫn điều khiển mạch thật. Chọn `set_cooling_fan_mode('simulation')` để chạy 55 giây với tín hiệu giả lập, hoặc `set_cooling_fan_mode('live')` để dùng cầu nối CAN–USB trên COM3. Sau khi chọn chế độ, bấm **Simulation → Run**.
+
 > **Current hardware demo:** two Uno boards, DHT11, MCP2515 CAN and an on/off relay. See [DHT11/CAN/relay demo](arduino/CAN_RELAY_DEMO.md) for the Simulink simulation, wiring and Arduino sketches. This is separate from the original LM35/PWM simulation described below; Simulink-to-hardware deployment remains unverified.
 
 > The project is assessed as a whole: use the [criteria evidence map](docs/DOI_CHIEU_TIEU_CHI.md) to distinguish existing evidence, checks still needed and the separate models. The sections below describing LM35/PWM and their results are the original simulation baseline, not the current DHT11 relay hardware.
