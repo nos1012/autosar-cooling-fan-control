@@ -20,6 +20,8 @@ Script tạo `models/CAN_Relay_Demo.slx`, nhưng không ghi đè model có sẵn
 
 Để mô phỏng lỗi cảm biến, sửa giá trị khối `Sensor_valid` thành `0` rồi chạy lại; đặt về `1` sau khi thử. Nhiệt độ và tình huống lỗi đều là dữ liệu giả lập, không phải phép đo thực tế.
 
+Để chạy các trường hợp kiểm tra mô phỏng mà không sửa giá trị đã lưu của mô hình: `results = test_can_relay_demo`. Để kiểm kê các block và hàm của những mô hình hiện có: `audit = audit_project_models`. Xem [đối chiếu tiêu chí](../docs/DOI_CHIEU_TIEU_CHI.md) để chuẩn bị bằng chứng.
+
 ## Phần cứng Arduino đã thử
 
 | Thiết bị | Kết nối |

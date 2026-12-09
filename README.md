@@ -2,6 +2,8 @@
 
 > **Current hardware demo:** two Uno boards, DHT11, MCP2515 CAN and an on/off relay. See [DHT11/CAN/relay demo](arduino/CAN_RELAY_DEMO.md) for the Simulink simulation, wiring and Arduino sketches. This is separate from the original LM35/PWM simulation described below; Simulink-to-hardware deployment remains unverified.
 
+> The project is assessed as a whole: use the [criteria evidence map](docs/DOI_CHIEU_TIEU_CHI.md) to distinguish existing evidence, checks still needed and the separate models. The sections below describing LM35/PWM and their results are the original simulation baseline, not the current DHT11 relay hardware.
+
 > **Academic prototype** — Design and simulation of an automotive engine cooling fan control system based on AUTOSAR Classic architecture, CAN communication, Simulink, and Arduino.
 
 ## Project goal
